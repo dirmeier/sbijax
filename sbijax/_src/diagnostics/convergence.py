@@ -13,7 +13,11 @@ from blackjax.diagnostics import (
 
 
 def rhat(samples):
-  """Split-R-hat for each parameter dimension.
+  """Classic Gelman-Rubin R-hat for each parameter dimension.
+
+  This wraps BlackJAX's ``potential_scale_reduction``. It does not split the
+  chains and does not rank-normalize the draws, so values can differ from the
+  split, rank-normalized R-hat reported by ArviZ or Stan.
 
   Args:
       samples: a named pytree with leaves of shape ``(n_chains, n_draws, dim)``
